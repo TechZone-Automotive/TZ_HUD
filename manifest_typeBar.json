@@ -5,7 +5,7 @@
       "chipFamily": "ESP32-C3",
       "parts": [
         {
-          "path": "FW_TZ_TYPEBAR_EN.bin",
+          "path": "typeBar/FW_TZ_TYPEBAR_EN.bin",
           "offset": 0
         }
       ]
