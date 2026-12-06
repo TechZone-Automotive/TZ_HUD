@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Cập nhật Firmware TZ HUD V1 (typeBar) - TechZone Automotive</title>
+    <meta name="description" content="Công cụ cập nhật firmware thiết bị TZ HUD V1 (typeBar) trực tiếp qua trình duyệt web.">
+    
+    <!-- Import esp-web-tools -->
+    <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+    
+    <style>
+        /* COLOR PALETTE - DARK THEME (FLAT & MODERN) */
+        :root {
+            --bg-color: #0b1120;
+            --surface: #1e293b;
+            --surface-hover: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --border: #334155;
+            --border-hover: #475569;
+            --radius-card: 16px;
+            --radius-element: 8px;
+            
+            --info-bg: rgba(59, 130, 246, 0.1);
+            --info-border: rgba(59, 130, 246, 0.4);
+            --info-text: #bfdbfe;
+            
+            --warn-bg: rgba(234, 179, 8, 0.1);
+            --warn-border: rgba(234, 179, 8, 0.4);
+            --warn-text: #fef08a;
+            
+            --success-bg: rgba(34, 197, 94, 0.1);
+            --success-border: rgba(34, 197, 94, 0.4);
+            --success-text: #bbf7d0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+        
+        /* HEADINGS */
+        h1 {
+            color: var(--text-main);
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+        
+        .subtitle {
+            color: var(--text-muted);
+            text-align: center;
+            font-size: 15px;
+            margin-bottom: 40px;
+        }
+        
+        h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-main);
+        }
+        
+        /* ALERTS / BOXES */
+        .alert-box {
+            padding: 16px 20px;
+            border-radius: var(--radius-element);
+            border: 1px solid;
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+        .warning-box { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+        .success-box { background: var(--success-bg); border-color: var(--success-border); color: var(--success-text); }
+        .success-box.hidden { display: none !important; }
+
+        /* CARDS */
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius-card);
+            border: 1px solid var(--border);
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+        }
+        
+        /* TUTORIAL SECTIONS */
+        .tutorial-step {
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        .tutorial-step:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .tutorial-step h4 {
+            color: var(--primary);
+            font-size: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tutorial-step ul, .tutorial-step ol {
+            margin-left: 24px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+        .tutorial-step li {
+            margin-bottom: 8px;
+        }
+        .tutorial-step li strong {
+            color: var(--text-main);
+        }
+
+        /* FIRMWARE SELECTOR */
+        .firmware-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin: 20px 0;
+        }
+        .firmware-card {
+            border: 2px solid var(--primary);
+            border-radius: var(--radius-element);
+            padding: 24px 20px;
+            text-align: center;
+            background: var(--info-bg);
+        }
+        .firmware-name { font-size: 16px; font-weight: 700; color: var(--text-main); margin-bottom: 4px; }
+        .firmware-desc { font-size: 13px; color: var(--text-muted); }
+        
+        /* ACTION BUTTONS */
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin: 24px 0 0 0;
+            width: 100%;
+        }
+        
+        esp-web-install-button {
+            display: block;
+            width: 100%;
+        }
+        
+        .install-btn, .ota-btn {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 18px 24px;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            border-radius: var(--radius-element);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-family: inherit;
+        }
+
+        .install-btn {
+            background: var(--primary);
+            color: #ffffff;
+            border: 1px solid transparent;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+        }
+        .install-btn:hover {
+            background: var(--primary-hover);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .ota-btn {
+            background: transparent;
+            color: var(--text-main) !important;
+            border: 1px solid var(--border-hover);
+        }
+        .ota-btn:hover {
+            background: var(--surface-hover);
+            border-color: var(--text-main);
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 40px 0 20px 0;
+            color: var(--text-muted);
+        }
+        .footer-brand {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+        .footer-tagline { font-size: 13px; margin-bottom: 20px; }
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+        .footer-social a {
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            padding: 8px 16px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: var(--surface);
+            transition: all 0.2s;
+        }
+        .footer-social a:hover { background: var(--bg-color); border-color: var(--text-main); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Cập nhật Firmware TZ HUD V1</h1>
+        <p class="subtitle">Công cụ cập nhật Firmware trực tiếp trên Web cho phiên bản typeBar</p>
+        
+        <div class="alert-box warning-box">
+            <strong>Yêu cầu hệ thống:</strong> Sử dụng trình duyệt Google Chrome hoặc Microsoft Edge trên máy tính (Windows/Mac). Safari và thiết bị di động không hỗ trợ tính năng kết nối này.
+        </div>
+
+        <!-- HƯỚNG DẪN CƠ BẢN -->
+        <div class="card">
+            <h2>📖 Hướng dẫn chi tiết cho người mới</h2>
+            
+            <div class="tutorial-step">
+                <h4>1️⃣ Chuẩn bị kết nối</h4>
+                <ul>
+                    <li>Dùng <strong>cáp USB Type-C loại truyền được dữ liệu</strong> (những cáp kém chất lượng thường chỉ sạc được, không truyền được data).</li>
+                    <li>Cắm trực tiếp cáp từ thiết bị TZ HUD V1 vào cổng USB của máy tính (Tránh dùng qua Hub USB kém chất lượng).</li>
+                </ul>
+            </div>
+
+            <div class="tutorial-step">
+                <h4>2️⃣ Cách Flash Firmware (Cập nhật phần mềm)</h4>
+                <ol>
+                    <li>Cuộn xuống mục <strong>Cập nhật Firmware</strong> bên dưới và kiểm tra đúng thiết bị <strong>TZ HUD V1 (typeBar)</strong>.</li>
+                    <li>Nhấn nút <strong>⚡ CÀI ĐẶT FIRMWARE TRỰC TIẾP</strong>.</li>
+                    <li>Một cửa sổ nhỏ góc trái trình duyệt sẽ hiện ra. Bạn tìm cổng ghi tên như <code>USB-SERIAL CH340</code>, <code>CP210x</code>, <code>CH9102</code> hoặc <code>USB JTAG/serial debug unit</code>, chọn nó và bấm <strong>Connect (Kết nối)</strong>.</li>
+                    <li>Bấm Install và đợi khoảng 1-2 phút cho đến khi báo hoàn thành. <strong>Tuyệt đối không rút cáp trong lúc chạy.</strong></li>
+                </ol>
+            </div>
+
+            <div class="tutorial-step">
+                <h4>3️⃣ Xử lý khi không tìm thấy cổng COM</h4>
+                <ul>
+                    <li>Nếu mở bảng kết nối ra mà trống trơn, 90% là do dây cáp của bạn không hỗ trợ truyền dữ liệu. Hãy đổi dây cáp khác.</li>
+                    <li>Nếu dây cáp chuẩn nhưng vẫn không thấy, máy tính của bạn có thể thiếu Driver. <a href="https://drive.google.com/file/d/1mxIa3mzsWyAXhIbco931gy7lPy6j_81X/view?usp=drive_link" target="_blank" style="color: var(--primary); text-decoration: underline;">Tải Driver CH340 tại đây</a>, cài đặt và khởi động lại trình duyệt.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- PHẦN FLASH FIRMWARE -->
+        <div class="card">
+            <h2>📦 Cập nhật Firmware</h2>
+            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">Đảm bảo thiết bị của bạn là đúng phiên bản phần cứng dưới đây trước khi tiến hành nạp.</p>
+            
+            <div class="firmware-grid">
+                <div class="firmware-card selected" data-manifest="manifest_typeBar.json">
+                    <div class="firmware-name">TZ HUD V1 (typeBar)</div>
+                    <div class="firmware-desc">Phiên bản màn hình thanh ngang</div>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <esp-web-install-button id="espInstallBtn" manifest="manifest_typeBar.json">
+                    <button slot="activate" class="install-btn">⚡ CÀI ĐẶT FIRMWARE TRỰC TIẾP</button>
+                </esp-web-install-button>
+                <a id="btnOTA" href="FW_TZ_TYPEBAR_OTA.bin" class="ota-btn" target="_blank" download>⬇️ TẢI FIRMWARE (FILE OTA)</a>
+            </div>
+            
+            <div class="alert-box success-box hidden" id="success-message" style="margin-top: 24px; margin-bottom: 0;">
+                <strong>Cập nhật thành công!</strong> Thiết bị đã được nạp firmware mới và sẽ tự động khởi động lại.
+            </div>
+        </div>
+        
+        <!-- FOOTER -->
+        <div class="footer">
+            <div class="footer-brand">TechZone Automotive</div>
+            <div class="footer-tagline">Car Coding & Retrofit</div>
+            <div class="footer-social">
+                <a href="https://facebook.com/49techzone" target="_blank" rel="noopener">Facebook</a>
+                <a href="https://tiktok.com/@techzone_automotive" target="_blank" rel="noopener">TikTok</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const installButton = document.getElementById('espInstallBtn');
+        if (installButton) {
+            installButton.addEventListener('install-finished', () => {
+                const msg = document.getElementById('success-message');
+                msg.classList.remove('hidden');
+                setTimeout(() => { msg.classList.add('hidden'); }, 15000);
+            });
+        }
+    </script>
+</body>
+</html>

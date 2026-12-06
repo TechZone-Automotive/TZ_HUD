@@ -1,0 +1,14 @@
+{
+  "name": "TZ HUD V1 (typeBar)",
+  "builds": [
+    {
+      "chipFamily": "ESP32-C3",
+      "parts": [
+        {
+          "path": "FW_TZ_TYPEBAR_EN.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
