@@ -3,21 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+
     <!-- SEO Meta Tags -->
-    <title>Cập nhật Firmware TZ HUD - TechZone Automotive</title>
-    <meta name="description" content="Công cụ cập nhật firmware thiết bị TZ HUD trực tiếp qua trình duyệt web.">
-    
+    <title>Hướng dẫn sử dụng &amp; Cập nhật Firmware TZ HUD - TechZone Automotive</title>
+    <meta name="description" content="Hướng dẫn sử dụng, cài đặt WiFi, thao tác nhanh và cập nhật firmware chính hãng cho thiết bị TZ HUD.">
+
     <!-- Import esp-web-tools -->
     <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
-    
+
     <style>
-        /* COLOR PALETTE - DARK THEME (FLAT & MODERN) */
         :root {
             --bg-color: #0b1120;
             --surface: #1e293b;
+            --surface-soft: #151f32;
             --surface-hover: #334155;
             --text-main: #f8fafc;
+            --text-secondary: #cbd5e1;
             --text-muted: #94a3b8;
             --primary: #3b82f6;
             --primary-hover: #2563eb;
@@ -25,159 +26,243 @@
             --border-hover: #475569;
             --radius-card: 16px;
             --radius-element: 8px;
-            
+
             --info-bg: rgba(59, 130, 246, 0.1);
-            --info-border: rgba(59, 130, 246, 0.4);
+            --info-border: rgba(59, 130, 246, 0.35);
             --info-text: #bfdbfe;
-            
+
             --warn-bg: rgba(234, 179, 8, 0.1);
             --warn-border: rgba(234, 179, 8, 0.4);
             --warn-text: #fef08a;
-            
+
             --success-bg: rgba(34, 197, 94, 0.1);
             --success-border: rgba(34, 197, 94, 0.4);
             --success-text: #bbf7d0;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        
+        html { scroll-behavior: smooth; }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--bg-color);
             color: var(--text-main);
             min-height: 100vh;
-            padding: 40px 20px;
-            line-height: 1.6;
+            line-height: 1.65;
         }
-        
+
+        /* THANH MỤC LỤC GỌN */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(11, 17, 32, 0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+        .top-nav-inner {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 10px 16px;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .top-nav-inner::-webkit-scrollbar { display: none; }
+        .top-nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+        .top-nav a:hover,
+        .top-nav a.active {
+            color: var(--text-main);
+            background: var(--surface);
+        }
+
         .container {
             max-width: 760px;
             margin: 0 auto;
+            padding: 36px 20px 44px;
         }
-        
-        /* HEADINGS */
+
+        /* TIÊU ĐỀ */
         h1 {
-            color: var(--text-main);
             text-align: center;
             font-size: 28px;
             font-weight: 700;
             margin-bottom: 8px;
-            letter-spacing: -0.5px;
+            letter-spacing: -0.4px;
         }
-        
         .subtitle {
             color: var(--text-muted);
             text-align: center;
             font-size: 15px;
-            margin-bottom: 40px;
+            margin-bottom: 32px;
         }
-        
+
         h2 {
-            font-size: 20px;
-            font-weight: 600;
-            margin-bottom: 24px;
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 18px;
             padding-bottom: 12px;
             border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            gap: 10px;
             color: var(--text-main);
         }
-        
-        /* ALERTS / BOXES */
-        .alert-box {
-            padding: 16px 20px;
-            border-radius: var(--radius-element);
-            border: 1px solid;
-            margin-bottom: 24px;
-            font-size: 14px;
-        }
-        .warning-box { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
-        .success-box { background: var(--success-bg); border-color: var(--success-border); color: var(--success-text); }
-        .success-box.hidden { display: none !important; }
 
-        /* CARDS */
+        h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #93c5fd;
+            margin: 18px 0 8px;
+        }
+        h3:first-of-type { margin-top: 0; }
+
+        /* KHỐI NỘI DUNG */
         .card {
             background: var(--surface);
             border-radius: var(--radius-card);
             border: 1px solid var(--border);
-            padding: 32px;
-            margin-bottom: 24px;
-            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
-        }
-        
-        /* TUTORIAL SECTIONS */
-        .tutorial-step {
-            margin-bottom: 24px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid var(--border);
-        }
-        .tutorial-step:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-        .tutorial-step h4 {
-            color: var(--primary);
-            font-size: 16px;
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .tutorial-step ul, .tutorial-step ol {
-            margin-left: 24px;
-            color: var(--text-muted);
-            font-size: 14px;
-        }
-        .tutorial-step li {
-            margin-bottom: 8px;
-        }
-        .tutorial-step li strong {
-            color: var(--text-main);
+            padding: 28px;
+            margin-bottom: 20px;
+            scroll-margin-top: 64px;
         }
 
-        /* FIRMWARE SELECTOR */
-        .firmware-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 16px;
-            margin: 20px 0;
+        p {
+            font-size: 14.5px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
         }
-        .firmware-card {
-            border: 2px solid var(--primary);
+
+        ul, ol {
+            margin-left: 20px;
+            color: var(--text-secondary);
+            font-size: 14.5px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        li:last-child { margin-bottom: 0; }
+        li strong, p strong { color: var(--text-main); }
+
+        .divider {
+            border: 0;
+            border-top: 1px solid var(--border);
+            margin: 18px 0;
+        }
+
+        /* GHI CHÚ / CẢNH BÁO */
+        .note {
+            padding: 13px 16px;
             border-radius: var(--radius-element);
-            padding: 24px 20px;
+            border: 1px solid;
+            margin-top: 16px;
+            font-size: 13.5px;
+            line-height: 1.6;
+        }
+        .note-info { background: var(--info-bg); border-color: var(--info-border); color: var(--info-text); }
+        .note-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+        .note-success { background: var(--success-bg); border-color: var(--success-border); color: var(--success-text); }
+        .note-success.hidden { display: none !important; }
+
+        /* CODE, LINK, SAO CHÉP */
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+        .copy-code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            background: var(--bg-color);
+            color: #93c5fd;
+            border: 1px solid var(--border-hover);
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .copy-code:hover { border-color: var(--primary); color: #fff; }
+        .copy-code.copied { border-color: #22c55e; color: #bbf7d0; }
+
+        a.link {
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        a.link:hover { text-decoration: underline; }
+
+        /* BẢNG PHÍM CHỨC NĂNG */
+        .simple-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+        .simple-table th,
+        .simple-table td {
+            text-align: left;
+            padding: 12px 10px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        .simple-table tr:last-child td { border-bottom: none; }
+        .simple-table th {
+            color: var(--text-muted);
+            font-size: 12.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            font-weight: 600;
+        }
+        .simple-table td:first-child {
+            width: 34%;
+            font-weight: 700;
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+        .simple-table td:last-child { color: var(--text-secondary); }
+
+        /* PHẦN CẬP NHẬT FIRMWARE */
+        .firmware-card {
+            border: 1.5px solid var(--primary);
+            border-radius: var(--radius-element);
+            padding: 18px;
             text-align: center;
             background: var(--info-bg);
+            margin: 18px 0;
         }
         .firmware-name { font-size: 16px; font-weight: 700; color: var(--text-main); margin-bottom: 4px; }
-        .firmware-desc { font-size: 13px; color: var(--text-muted); }
-        
-        /* ACTION BUTTONS */
+        .firmware-desc { font-size: 13.5px; color: var(--text-muted); }
+
         .action-buttons {
             display: flex;
             flex-direction: column;
-            gap: 16px;
-            margin: 24px 0 0 0;
-            width: 100%;
+            gap: 14px;
+            margin-top: 18px;
         }
-        
-        esp-web-install-button {
-            display: block;
-            width: 100%;
-        }
-        
+        esp-web-install-button { display: block; width: 100%; }
+
         .install-btn, .ota-btn {
-            box-sizing: border-box;
             width: 100%;
-            padding: 18px 24px;
-            font-size: 15px;
+            padding: 16px 20px;
+            font-size: 14.5px;
             font-weight: 700;
-            letter-spacing: 1px;
+            letter-spacing: 0.6px;
             border-radius: var(--radius-element);
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.2s ease;
             text-transform: uppercase;
             display: flex;
             align-items: center;
@@ -185,135 +270,235 @@
             text-decoration: none;
             font-family: inherit;
         }
-
         .install-btn {
             background: var(--primary);
             color: #ffffff;
             border: 1px solid transparent;
-            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
         }
-        .install-btn:hover {
-            background: var(--primary-hover);
-            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
-            transform: translateY(-2px);
-        }
+        .install-btn:hover { background: var(--primary-hover); }
 
         .ota-btn {
             background: transparent;
             color: var(--text-main) !important;
             border: 1px solid var(--border-hover);
         }
-        .ota-btn:hover {
-            background: var(--surface-hover);
-            border-color: var(--text-main);
-            transform: translateY(-2px);
-        }
+        .ota-btn:hover { background: var(--surface-hover); border-color: var(--text-main); }
 
         /* FOOTER */
         .footer {
             text-align: center;
-            padding: 40px 0 20px 0;
+            padding: 32px 0 12px;
             color: var(--text-muted);
         }
-        .footer-brand {
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 4px;
-        }
-        .footer-tagline { font-size: 13px; margin-bottom: 20px; }
-        .footer-social {
-            display: flex;
-            justify-content: center;
-            gap: 16px;
-        }
+        .footer-brand { font-size: 17px; font-weight: 700; color: var(--text-main); margin-bottom: 4px; }
+        .footer-tagline { font-size: 13px; margin-bottom: 16px; }
+        .footer-social { display: flex; justify-content: center; gap: 12px; }
         .footer-social a {
             color: var(--text-main);
             font-size: 13px;
             font-weight: 500;
             text-decoration: none;
-            padding: 8px 16px;
+            padding: 7px 16px;
             border: 1px solid var(--border);
-            border-radius: 20px;
+            border-radius: 999px;
             background: var(--surface);
             transition: all 0.2s;
         }
-        .footer-social a:hover { background: var(--bg-color); border-color: var(--text-main); }
+        .footer-social a:hover { border-color: var(--text-main); }
+
+        @media (max-width: 600px) {
+            .container { padding: 24px 14px 36px; }
+            .card { padding: 20px 18px; }
+            h1 { font-size: 24px; }
+            h2 { font-size: 17.5px; }
+            .simple-table td:first-child { white-space: normal; width: 38%; }
+        }
     </style>
 </head>
 <body>
 
+    <!-- MỤC LỤC NHANH -->
+    <nav class="top-nav" aria-label="Mục lục hướng dẫn">
+        <div class="top-nav-inner">
+            <a href="#gofa">Kết nối Gofa</a>
+            <a href="#vietmap">VietMap Live</a>
+            <a href="#wifi">Cài đặt WiFi</a>
+            <a href="#button">Nút mặt lưng</a>
+            <a href="#ota">Cập nhật OTA</a>
+            <a href="#usb">Cập nhật cáp USB</a>
+        </div>
+    </nav>
+
     <div class="container">
-        <h1>Cập nhật Firmware TZ HUD</h1>
-        <p class="subtitle">Công cụ cập nhật Firmware trực tiếp trên Web cho TZ HUD</p>
-        
-        <div class="alert-box warning-box">
-            <strong>Yêu cầu hệ thống:</strong> Sử dụng trình duyệt Google Chrome hoặc Microsoft Edge trên máy tính (Windows/Mac). Safari và thiết bị di động không hỗ trợ tính năng kết nối này.
-        </div>
+        <h1>Hướng dẫn sử dụng &amp; Cập nhật TZ HUD</h1>
+        <p class="subtitle">Tài liệu sử dụng và công cụ cập nhật Firmware chính hãng — TechZone Automotive</p>
 
-        <!-- HƯỚNG DẪN CƠ BẢN -->
-        <div class="card">
-            <h2>📖 Hướng dẫn chi tiết cho người mới</h2>
-            
-            <div class="tutorial-step">
-                <h4>1️⃣ Chuẩn bị kết nối</h4>
-                <ul>
-                    <li>Dùng <strong>cáp USB Type-C loại truyền được dữ liệu</strong> (những cáp kém chất lượng thường chỉ sạc được, không truyền được data).</li>
-                    <li>Cắm trực tiếp cáp từ thiết bị TZ HUD vào cổng USB của máy tính (Tránh dùng qua Hub USB kém chất lượng).</li>
-                </ul>
+        <!-- 1. KẾT NỐI GOFA -->
+        <section class="card" id="gofa">
+            <h2>1. Kết nối ứng dụng Gofa</h2>
+            <ol>
+                <li>Đảm bảo HUD đang ở chế độ <strong>Gofa</strong> (góc dưới bên trái màn hình sẽ hiện <strong>địa chỉ MAC</strong>). Nếu đang ở chế độ VietMap Live, nhấn nút ở mặt lưng <strong>3 lần liên tục</strong> để chuyển sang Gofa và chờ thiết bị tự khởi động lại.</li>
+                <li>Truy cập <a href="https://hud.platform.gofa.vn/guest/register" target="_blank" rel="noopener" class="link">hud.platform.gofa.vn/guest/register</a> và đăng nhập tài khoản Gofa.</li>
+                <li>Nhập địa chỉ MAC vào ô <strong>MAC address</strong> rồi nhấn <strong>Đăng ký MAC</strong>. <em>(Bạn có thể đọc MAC ở góc dưới bên trái màn hình HUD hoặc vào <a href="#wifi" class="link">Web Cấu hình</a> để copy nhanh.)</em></li>
+                <li>Mở ứng dụng <strong>Gofa</strong> trên điện thoại, vào <strong>Cài đặt</strong> (góc dưới bên phải) → <strong>Mini App</strong> → <strong>Kết nối HUD</strong> → chọn <strong><code>TZ_HUD</code></strong>.</li>
+            </ol>
+            <div class="note note-info">
+                <strong>Lưu ý:</strong> Ứng dụng Gofa chỉ hiển thị thiết bị <code>TZ_HUD</code> sau khi địa chỉ MAC đã được đăng ký thành công.
+            </div>
+        </section>
+
+        <!-- 2. KẾT NỐI VIETMAP LIVE -->
+        <section class="card" id="vietmap">
+            <h2>2. Kết nối ứng dụng VietMap Live</h2>
+            <ol>
+                <li>Nhấn nút ở mặt lưng HUD <strong>3 lần liên tục</strong> để chuyển sang chế độ VietMap Live. Màn hình sẽ báo <strong>"Chuyển sang VietMap Live..."</strong> và tự khởi động lại. Khi ở chế độ này, góc dưới bên trái màn hình sẽ hiện dòng chữ <strong>"Kết nối ứng dụng để sử dụng"</strong>.</li>
+                <li>Mở ứng dụng <strong>VietMap Live</strong>, chọn <strong>Menu</strong> (góc dưới) → <strong>Cài đặt</strong> → <strong>Cài đặt thiết bị</strong> → <strong>HUD</strong> → <strong>Kết nối thiết bị</strong> → chọn <strong><code>VIETMAP_HUD_H50</code></strong>.</li>
+                <li>Nếu ứng dụng hiện thông báo cập nhật phần mềm HUD, chọn <strong>Không nhắc lại</strong> → <strong>Bỏ qua</strong>.</li>
+                <li>Nếu xuất hiện thông báo không có dữ liệu OBD, nhấn <strong>Đồng ý</strong>.</li>
+            </ol>
+            <div class="note note-warn">
+                <strong>Lưu ý về tốc độ xe:</strong> Khi dùng với VietMap Live, ứng dụng không truyền tốc độ GPS sang HUD. Để hiển thị tốc độ xe trên HUD, hãy kết nối thêm <strong>đầu đọc OBD-II</strong> (hoặc bộ Gateway tương thích) trong mục <a href="#wifi" class="link">Cài đặt WiFi</a>.
+            </div>
+        </section>
+
+        <!-- 3. KẾT NỐI WIFI & CÀI ĐẶT -->
+        <section class="card" id="wifi">
+            <h2>3. Kết nối WiFi &amp; Cài đặt HUD</h2>
+            <ol>
+                <li><strong>Nhấn giữ nút ở mặt lưng khoảng 1–2 giây</strong> cho đến khi HUD kêu <strong>1 tiếng bíp</strong> rồi thả tay ra. Biểu tượng WiFi trên màn hình sẽ nhấp nháy.</li>
+                <li>Trên điện thoại, kết nối vào mạng WiFi <button type="button" class="copy-code" data-copy="TZ_HUD">TZ_HUD</button>, mật khẩu mặc định <button type="button" class="copy-code" data-copy="12345678">12345678</button>.</li>
+                <li>Điện thoại sẽ tự mở trang cấu hình. Nếu không tự mở, hãy vào trình duyệt <strong>Safari</strong> hoặc <strong>Chrome</strong> và nhập địa chỉ <button type="button" class="copy-code" data-copy="192.168.4.1">192.168.4.1</button>.</li>
+            </ol>
+
+            <hr class="divider">
+
+            <h3>Kết nối OBD2 (BLE)</h3>
+            <ol>
+                <li>Trên trang cấu hình, tại mục <strong>Kết nối OBD2 (BLE)</strong>, nhấn <strong>Quét</strong> → chọn thiết bị <strong><code>OBDII</code></strong> (hoặc tên đầu đọc OBD2 / Gateway của bạn) → nhấn <strong>Kết nối OBD2</strong>.</li>
+                <li><strong>Căn chỉnh tốc độ OBD2:</strong> Do tốc độ đọc từ cổng OBD2 thường thấp hơn so với tốc độ hiển thị trên đồng hồ xe, hãy kéo xuống mục <strong>Bù tốc độ OBD2 (%)</strong> và chọn mức bù khoảng <strong>+5% đến +7%</strong> (tùy dòng xe) cho đến khi tốc độ trên HUD khớp khoảng 99% so với đồng hồ xe.</li>
+            </ol>
+
+            <h3>Kết nối TPMS (BLE)</h3>
+            <ol>
+                <li>Tại mục <strong>Kết nối TPMS (BLE)</strong>, nhấn <strong>Quét</strong> → chọn thiết bị <strong>TPMS</strong> trong danh sách → nhấn <strong>Kết nối TPMS</strong>.</li>
+                <li>Sau khi kết nối thành công, có thể mở tab <strong>Cài đặt TPMS</strong> ở đầu trang để chỉnh đơn vị áp suất, ngưỡng cảnh báo, học van hoặc đảo vị trí lốp.</li>
+            </ol>
+
+            <h3>Cài đặt HUD</h3>
+            <ul>
+                <li>Lựa chọn các mục cài đặt theo nhu cầu cá nhân (độ sáng màn hình, độ sáng tự động sau 18h, ứng dụng kết nối, giao diện UI, 4 chế độ nhìn thẳng/hắt kính, âm thanh cảnh báo, bù trừ tốc độ, sao chép địa chỉ MAC Gofa...).</li>
+                <li>Sau khi chọn xong, nhấn nút <strong>Lưu &amp; Áp dụng</strong> ở phía dưới để áp dụng các thay đổi vào HUD.</li>
+            </ul>
+
+            <div class="note note-info">
+                <strong>Mẹo:</strong> WiFi của HUD sẽ tự động tắt sau 60 giây nếu không có thiết bị kết nối. Bạn cũng có thể nhấn giữ nút mặt lưng 1–2 giây (nghe 1 bíp) để tắt WiFi ngay sau khi cài xong.
+            </div>
+        </section>
+
+        <!-- 4. CÀI ĐẶT NHANH BẰNG NÚT MẶT LƯNG -->
+        <section class="card" id="button">
+            <h2>4. Cài đặt nhanh bằng nút chức năng ở mặt lưng</h2>
+            <table class="simple-table">
+                <thead>
+                    <tr>
+                        <th>Thao tác</th>
+                        <th>Chức năng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Nhấn 1 lần</td>
+                        <td>Đổi chế độ âm thanh cảnh báo quá tốc &amp; TPMS tuần tự: <strong>Tắt</strong> → <strong>1 lần</strong> → <strong>Ngắt quãng (3s)</strong> → <strong>Liên tục</strong>.</td>
+                    </tr>
+                    <tr>
+                        <td>Nhấn 2 lần liên tục</td>
+                        <td>Đổi giao diện hiển thị trên màn hình HUD (UI 1 ↔ UI 3; có thêm UI 2 khi kết nối Gateway).</td>
+                    </tr>
+                    <tr>
+                        <td>Nhấn 3 lần liên tục</td>
+                        <td>Chuyển nhanh ứng dụng kết nối giữa <strong>Gofa</strong> và <strong>VietMap Live</strong> (HUD tự khởi động lại).</td>
+                    </tr>
+                    <tr>
+                        <td>Nhấn giữ 1–2 giây</td>
+                        <td>Nghe 1 tiếng bíp rồi thả tay để <strong>bật hoặc tắt WiFi</strong> cấu hình.</td>
+                    </tr>
+                    <tr>
+                        <td>Nhấn giữ 5 giây</td>
+                        <td>Nghe 3 tiếng bíp liên tiếp để vào chế độ <strong>Cập nhật phần mềm không dây (OTA)</strong>.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 5. CẬP NHẬT OTA -->
+        <section class="card" id="ota">
+            <h2>5. Cập nhật Firmware không dây (OTA)</h2>
+
+            <h3>Bước 1: Vào chế độ Recovery &amp; OTA</h3>
+            <ul>
+                <li><strong>Cách A:</strong> Nhấn giữ nút mặt lưng <strong>5 giây</strong> cho đến khi nghe 3 tiếng bíp rồi thả tay.</li>
+                <li><strong>Cách B:</strong> Từ trang cấu hình WiFi <code>192.168.4.1</code>, kéo xuống cuối trang và nhấn <strong>Cập nhật Firmware</strong>.</li>
+            </ul>
+            <p style="margin-top:8px;">Màn hình HUD sẽ chuyển sang giao diện <strong>RECOVERY &amp; OTA UPDATE</strong>.</p>
+
+            <h3>Bước 2: Kết nối điện thoại vào HUD</h3>
+            <p>Kết nối điện thoại vào WiFi <button type="button" class="copy-code" data-copy="TZ_HUD">TZ_HUD</button> (mật khẩu <button type="button" class="copy-code" data-copy="12345678">12345678</button>). Trang Recovery sẽ tự mở, hoặc truy cập <button type="button" class="copy-code" data-copy="192.168.4.1">192.168.4.1</button> trên Safari / Chrome.</p>
+
+            <h3>Bước 3: Chọn 1 trong 2 cách cập nhật</h3>
+            <ul>
+                <li><strong>Cách 1 – Cập nhật Online tự động (Khuyên dùng):</strong>
+                    <br>Tại mục <strong>1. INTERNET</strong>, nhấn <strong>Quét</strong>, chọn WiFi có Internet <em>(băng tần 2.4 GHz hoặc phát sóng từ điện thoại khác)</em>, nhập mật khẩu và nhấn <strong>Kết nối Internet</strong>. Khi báo <strong>Đã kết nối</strong>, xuống mục <strong>2. CẬP NHẬT ONLINE TỰ ĐỘNG</strong> nhấn <strong>Kiểm tra phiên bản mới</strong> → nhấn <strong>Cập nhật ngay</strong> (nhấn thêm 1 lần để xác nhận).</li>
+                <li><strong>Cách 2 – Cập nhật bằng file (.BIN):</strong>
+                    <br>Tải sẵn file Firmware bằng nút <strong>Tải Firmware (File OTA)</strong> ở mục 6 bên dưới trước khi kết nối WiFi <code>TZ_HUD</code>. Vào trang Recovery <code>192.168.4.1</code>, tại mục <strong>3. CẬP NHẬT BẰNG FILE (.BIN)</strong> chọn file <code>FW_TZ_TYPEBAR_OTA.bin</code> vừa tải và nhấn <strong>Nạp Firmware</strong>.</li>
+            </ul>
+
+            <div class="note note-warn">
+                <strong>Lưu ý quan trọng:</strong> Tuyệt đối <strong>không rút nguồn điện</strong> của HUD trong suốt quá trình cập nhật. Khi đạt 100%, HUD sẽ tự khởi động lại. Nếu muốn thoát mà không cập nhật, nhấn <strong>THOÁT &amp; KHỞI ĐỘNG LẠI</strong> (2 lần để xác nhận).
+            </div>
+        </section>
+
+        <!-- 6. CẬP NHẬT QUA CÁP USB -->
+        <section class="card" id="usb">
+            <h2>6. Cập nhật Firmware qua cáp USB &amp; Tải file OTA</h2>
+
+            <div class="note note-warn" style="margin-top:0;margin-bottom:16px;">
+                <strong>Yêu cầu hệ thống (khi nạp qua cáp USB):</strong> Dùng trình duyệt <strong>Google Chrome</strong> hoặc <strong>Microsoft Edge</strong> trên máy tính (Windows / macOS). Safari và điện thoại không hỗ trợ kết nối cáp USB trên web — hãy dùng mục <strong>Cập nhật OTA</strong> ở trên nếu thao tác bằng điện thoại.
             </div>
 
-            <div class="tutorial-step">
-                <h4>2️⃣ Cách Flash Firmware (Cập nhật phần mềm)</h4>
-                <ol>
-                    <li>Cuộn xuống mục <strong>Cập nhật Firmware</strong> bên dưới và kiểm tra đúng thiết bị <strong>TZ HUD</strong>.</li>
-                    <li>Nhấn nút <strong>⚡ CÀI ĐẶT FIRMWARE TRỰC TIẾP</strong>.</li>
-                    <li>Một cửa sổ nhỏ góc trái trình duyệt sẽ hiện ra. Bạn tìm cổng ghi tên như <code>USB JTAG/serial debug unit</code>, chọn nó và bấm <strong>Connect (Kết nối)</strong>.</li>
-                    <li>Bấm Install và đợi khoảng 1-2 phút cho đến khi báo hoàn thành. <strong>Tuyệt đối không rút cáp trong lúc chạy.</strong></li>
-                </ol>
+            <h3>Hướng dẫn cập nhật bằng cáp USB</h3>
+            <ol>
+                <li>Dùng <strong>cáp USB Type-C có hỗ trợ truyền dữ liệu</strong>, cắm trực tiếp từ TZ HUD vào cổng USB của máy tính (hạn chế dùng qua bộ chia USB).</li>
+                <li>Kiểm tra đúng phiên bản phần cứng <strong>TZ HUD V1 (typeBar)</strong> bên dưới rồi nhấn <strong>⚡ CÀI ĐẶT FIRMWARE TRỰC TIẾP</strong>.</li>
+                <li>Tại cửa sổ chọn cổng kết nối, chọn mục <code>USB JTAG/serial debug unit</code> → nhấn <strong>Connect (Kết nối)</strong> → nhấn <strong>Install</strong> và chờ 1–2 phút đến khi hoàn tất. <strong>Tuyệt đối không rút cáp trong lúc cập nhật.</strong></li>
+            </ol>
+            <p style="margin-top:10px;font-size:13.5px;color:var(--text-muted);">* Nếu danh sách cổng kết nối trống, phần lớn do dây cáp chỉ hỗ trợ sạc (không truyền được dữ liệu). Hãy đổi sang dây cáp dữ liệu khác.</p>
+
+            <div class="firmware-card selected" data-manifest="manifest_typeBar.json">
+                <div class="firmware-name">TZ HUD V1 (typeBar)</div>
+                <div class="firmware-desc">Phiên bản màn hình thanh ngang Mini</div>
             </div>
 
-            <div class="tutorial-step">
-                <h4>3️⃣ Xử lý khi không tìm thấy cổng COM</h4>
-                <ul>
-                    <li>Nếu mở bảng kết nối ra mà trống trơn, 90% là do dây cáp của bạn không hỗ trợ truyền dữ liệu. Hãy đổi dây cáp khác.</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- PHẦN FLASH FIRMWARE -->
-        <div class="card">
-            <h2>📦 Cập nhật Firmware</h2>
-            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">Đảm bảo thiết bị của bạn là đúng phiên bản phần cứng dưới đây trước khi tiến hành nạp.</p>
-            
-            <div class="firmware-grid">
-                <div class="firmware-card selected" data-manifest="manifest_typeBar.json">
-                    <div class="firmware-name">TZ HUD V1 (typeBar)</div>
-                    <div class="firmware-desc">Phiên bản màn hình thanh ngang Mini</div>
-                </div>
-            </div>
-            
             <div class="action-buttons">
                 <esp-web-install-button id="espInstallBtn" manifest="manifest_typeBar.json">
                     <button slot="activate" class="install-btn">⚡ CÀI ĐẶT FIRMWARE TRỰC TIẾP</button>
                 </esp-web-install-button>
                 <a id="btnOTA" href="typeBar/FW_TZ_TYPEBAR_OTA.bin" class="ota-btn" target="_blank" download>⬇️ TẢI FIRMWARE (FILE OTA)</a>
             </div>
-            
-            <div class="alert-box success-box hidden" id="success-message" style="margin-top: 24px; margin-bottom: 0;">
+
+            <div class="note note-success hidden" id="success-message">
                 <strong>Cập nhật thành công!</strong> Thiết bị đã được nạp firmware mới và sẽ tự động khởi động lại.
             </div>
-        </div>
-        
+        </section>
+
         <!-- FOOTER -->
-        <div class="footer">
+        <footer class="footer">
             <div class="footer-brand">TechZone Automotive</div>
-            <div class="footer-tagline">Car Coding & Retrofit</div>
+            <div class="footer-tagline">Car Coding &amp; Retrofit</div>
             <div class="footer-social">
                 <a href="https://facebook.com/49techzone" target="_blank" rel="noopener">Facebook</a>
                 <a href="https://tiktok.com/@techzone_automotive" target="_blank" rel="noopener">TikTok</a>
             </div>
-        </div>
+        </footer>
     </div>
 
     <script>
@@ -324,6 +509,54 @@
                 msg.classList.remove('hidden');
                 setTimeout(() => { msg.classList.add('hidden'); }, 15000);
             });
+        }
+
+        // Nhấn để sao chép nhanh tên WiFi / mật khẩu / địa chỉ IP
+        document.querySelectorAll('.copy-code').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const text = btn.getAttribute('data-copy') || '';
+                const original = btn.innerText;
+                const done = () => {
+                    btn.classList.add('copied');
+                    btn.innerText = 'Đã chép';
+                    setTimeout(() => {
+                        btn.classList.remove('copied');
+                        btn.innerText = original;
+                    }, 1200);
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(done).catch(() => { fallbackCopy(text); done(); });
+                } else {
+                    fallbackCopy(text);
+                    done();
+                }
+            });
+        });
+
+        function fallbackCopy(val) {
+            const ta = document.createElement('textarea');
+            ta.value = val;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        // Đánh dấu mục đang xem trên thanh điều hướng
+        const navLinks = Array.from(document.querySelectorAll('.top-nav a'));
+        const sections = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+        if ('IntersectionObserver' in window && sections.length) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        const id = '#' + entry.target.id;
+                        navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === id));
+                    }
+                });
+            }, { rootMargin: '-20% 0px -70% 0px' });
+            sections.forEach((sec) => observer.observe(sec));
         }
     </script>
 </body>
